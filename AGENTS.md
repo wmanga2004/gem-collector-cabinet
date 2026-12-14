@@ -49,3 +49,5 @@ Common findings:
 ## Gemstone catalog
 - Keep catalog data and filtering/price helpers in `src/lib/gem-catalog.ts`, with rule tests in `src/test/gem-catalog.test.ts`, so collector behavior is testable independently of presentation.
 - Treat the initial catalog as illustrative rather than verified inventory; do not enable purchasing until real inventory and a payment service are provided.
+- Keep catalog filters and search in the route URL; keep the explicitly temporary sample bag in React state until real ordering is enabled.
+- Use CDN asset pointers for gemstone imagery and semantic earthy palette tokens in `src/styles.css` to keep media out of Git and styling consistent.
