@@ -45,3 +45,7 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Gemstone catalog
+- Keep catalog data and filtering/price helpers in `src/lib/gem-catalog.ts`, with rule tests in `src/test/gem-catalog.test.ts`, so collector behavior is testable independently of presentation.
+- Treat the initial catalog as illustrative rather than verified inventory; do not enable purchasing until real inventory and a payment service are provided.
