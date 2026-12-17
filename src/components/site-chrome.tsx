@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { CONTACT_PHONE_TEL } from "../lib/gem-catalog";
 import { useFavorites } from "../lib/favorites";
 import { SiteFooter } from "./site-footer";
-import { PieceTicker } from "./piece-ticker";
 
 type NavLink = {
   to: "/" | "/shop" | "/story" | "/notes" | "/order";
@@ -118,8 +117,6 @@ export function SiteChrome({
           </Link>
         </nav>
       )}
-
-      {tone !== "theatre" && <PieceTicker />}
 
       <div className="chrome-body">{children}</div>
 

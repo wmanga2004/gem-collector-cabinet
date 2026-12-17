@@ -65,32 +65,6 @@ body.theatre-lock { overflow: hidden; }
 }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 
-/* —— Ticker —— */
-.ticker {
-  display: flex; align-items: stretch; height: 38px; overflow: hidden;
-  border-bottom: 1px solid var(--line); background: var(--background);
-}
-.ticker-label {
-  display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 0 clamp(14px, 3vw, 28px);
-  font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--soft);
-  border-right: 1px solid var(--line); background: var(--background); position: relative; z-index: 1;
-}
-.ticker-label i { width: 5px; height: 5px; border-radius: 50%; background: var(--amber-ink); }
-.ticker-window { flex: 1; overflow: hidden; }
-.ticker-track { display: flex; width: max-content; height: 100%; animation: ticker 70s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-.ticker-item {
-  display: inline-flex; align-items: center; gap: 8px; padding: 0 22px; text-decoration: none;
-  color: var(--soft); font-size: 11px; white-space: nowrap; border-right: 1px solid var(--line);
-}
-.ticker-item img { width: 18px; height: 18px; border-radius: 3px; object-fit: cover; }
-.ticker-item b { font-weight: 400; color: var(--amber-ink); }
-.ticker-item small {
-  font-size: 9px; letter-spacing: .08em; padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px;
-}
-.ticker-item:hover { color: var(--foreground); }
-@keyframes ticker { to { transform: translateX(-50%); } }
-
 /* —— Collection —— */
 .collection { max-width: 1280px; width: 100%; margin: 0 auto; padding: clamp(36px, 6vw, 72px) clamp(18px, 5vw, 48px) 40px; }
 .collection-head {
