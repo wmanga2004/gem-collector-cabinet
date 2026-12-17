@@ -150,14 +150,19 @@ export function productAt(index: number): Product {
   return item;
 }
 
+/** Lowercase and strip accents so "cafe" finds "café". */
+export function foldText(text: string): string {
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 export function filterProducts(category: string, query: string): Product[] {
-  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedQuery = foldText(query.trim());
   return products.filter(
     (item) =>
       (category === "All pieces" || item.category === category) &&
-      `${item.name} ${item.material} ${item.detail} ${item.category}`
-        .toLowerCase()
-        .includes(normalizedQuery),
+      foldText(`${item.name} ${item.material} ${item.detail} ${item.category}`).includes(
+        normalizedQuery,
+      ),
   );
 }
 
@@ -178,13 +183,15 @@ export function sortProducts(list: readonly Product[], sort: SortKey): Product[]
 }
 
 /** Accepts anything from a URL and falls back to safe defaults. */
-export function normalizeCatalogSearch(input: { type?: unknown; sort?: unknown }): {
+export function normalizeCatalogSearch(input: { type?: unknown; sort?: unknown; q?: unknown }): {
   type: string;
   sort: SortKey;
+  q: string;
 } {
   const type = categories.find((item) => item === input.type) ?? "All pieces";
   const sort = sortKeys.find((item) => item === input.sort) ?? "featured";
-  return { type, sort };
+  const q = typeof input.q === "string" ? input.q.slice(0, 80) : "";
+  return { type, sort, q };
 }
 
 export function bagTotal(ids: string[]): number {

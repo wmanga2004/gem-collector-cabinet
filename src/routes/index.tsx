@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { z } from "zod";
+import { OrbitHero } from "../components/gem-orbit/orbit-hero";
 import { PieceTile } from "../components/piece-tile";
 import { SiteChrome } from "../components/site-chrome";
 import {
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/")({
   validateSearch: z.object({
     type: z.string().optional().catch(undefined),
     sort: z.string().optional().catch(undefined),
+    q: z.string().optional().catch(undefined),
   }),
   head: () => ({
     meta: [
@@ -44,13 +46,19 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/" });
-  const { type, sort } = normalizeCatalogSearch(search);
+  const { type, sort, q } = normalizeCatalogSearch(search);
 
   useEffect(() => {
     clearTheme();
   }, []);
 
-  const list = useMemo(() => sortProducts(filterProducts(type, ""), sort), [type, sort]);
+  const list = useMemo(() => sortProducts(filterProducts(type, q), sort), [type, sort, q]);
+
+  const setQuery = (next: string) =>
+    void navigate({
+      replace: true,
+      search: (previous) => ({ ...previous, q: next.trim() === "" ? undefined : next }),
+    });
 
   const setType = (next: string) =>
     void navigate({
@@ -63,10 +71,12 @@ function HomePage() {
 
   return (
     <SiteChrome>
+      <OrbitHero type={type} query={q} onType={setType} onQuery={setQuery} />
+
       <section className="collection" id="collection">
         <div className="collection-head">
           <div>
-            <h1>Collection</h1>
+            <h2>Collection</h2>
             <p>
               Local American holly, turned and polished into wearable gems — one of a kind on every
               piece.{" "}

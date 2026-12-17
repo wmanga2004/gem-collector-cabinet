@@ -97,7 +97,7 @@ body.theatre-lock { overflow: hidden; }
   display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap;
   margin-bottom: clamp(28px, 4vw, 44px);
 }
-.collection-head h1, .page-head h1 {
+.collection-head h2, .page-head h1 {
   font-size: 15px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
 }
 .collection-head p, .page-head p { margin-top: 10px; font-size: 14px; color: var(--soft); max-width: 520px; line-height: 1.6; }
