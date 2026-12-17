@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { FavoritesProvider } from "../lib/favorites";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -82,22 +83,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Holly Gems" },
-      { name: "description", content: "Earth-inspired gemstones for curious collectors." },
+      { name: "description", content: "American holly jewelry handcrafted in Western Pennsylvania." },
       { name: "author", content: "Holly Gems" },
       { property: "og:title", content: "Holly Gems" },
-      { property: "og:description", content: "Earth-inspired gemstones for curious collectors." },
+      { property: "og:description", content: "American holly jewelry handcrafted in Western Pennsylvania." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#faf8f5" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      // Bump ?v= when the logo changes; browsers cache tab icons aggressively.
+      { rel: "icon", href: "/favicon.ico?v=2", sizes: "any" },
+      { rel: "icon", href: "/favicon-32.png?v=2", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-192.png?v=2", type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700;800;900&family=Share+Tech+Mono&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -125,8 +134,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <FavoritesProvider>
+        <Outlet />
+      </FavoritesProvider>
     </QueryClientProvider>
   );
 }
