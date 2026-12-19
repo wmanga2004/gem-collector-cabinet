@@ -8,6 +8,7 @@ export function FocusPanel({
   saved,
   onRead,
   onAdd,
+  onInquire,
   onClose,
   onPrev,
   onNext,
@@ -17,6 +18,7 @@ export function FocusPanel({
   saved: boolean;
   onRead: () => void;
   onAdd: () => void;
+  onInquire: () => void;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
@@ -63,6 +65,9 @@ export function FocusPanel({
             ) : (
               "Add to shelf"
             )}
+          </button>
+          <button type="button" className="pill-link inquire" onClick={onInquire}>
+            Inquire to buy
           </button>
           <Link to="/piece/$id" params={{ id: product.id }} className="focus-link">
             Full details →

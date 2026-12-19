@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
 import { ProductTheatre } from "../components/product-theatre";
 import { SiteChrome } from "../components/site-chrome";
 import { z } from "zod";
@@ -22,11 +21,6 @@ export const Route = createFileRoute("/shop")({
 
 function ShopPage() {
   const { piece } = Route.useSearch();
-
-  useEffect(() => {
-    document.body.classList.add("theatre-lock");
-    return () => document.body.classList.remove("theatre-lock");
-  }, []);
 
   return (
     <SiteChrome tone="theatre">

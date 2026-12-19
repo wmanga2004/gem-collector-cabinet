@@ -11,6 +11,8 @@
 @import "./styles/theatre.css";
 @import "./styles/gem-shop.css";
 @import "./styles/orbit.css";
+@import "./styles/inquiry.css";
+@import "./styles/saved.css";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -1,15 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, Heart, Mail, MessageCircle } from "lucide-react";
-import { useEffect } from "react";
+import { ArrowLeft, ArrowRight, Check, Heart, MessageCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { InquirySheet } from "../components/gem-orbit/inquiry-sheet";
 import { SiteChrome } from "../components/site-chrome";
-import {
-  CONTACT_EMAIL,
-  CONTACT_PHONE_TEL,
-  formatPrice,
-  getProduct,
-  productAt,
-  products,
-} from "../lib/gem-catalog";
+import { formatPrice, getProduct, productAt, products } from "../lib/gem-catalog";
 import { useFavorites } from "../lib/favorites";
 import { clearTheme } from "../lib/themes";
 
@@ -38,10 +32,11 @@ function PiecePage() {
   const prev = productAt(index - 1);
   const next = productAt(index + 1);
   const saved = has(product.id);
-  const subject = encodeURIComponent(`Order: ${product.name}`);
+  const [inquiring, setInquiring] = useState(false);
 
   useEffect(() => {
     clearTheme();
+    setInquiring(false);
   }, [product.id]);
 
   return (
@@ -85,12 +80,9 @@ function PiecePage() {
             </dl>
 
             <div className="pdp-actions">
-              <a className="pill-link solid" href={`sms:${CONTACT_PHONE_TEL}`}>
-                <MessageCircle size={14} /> Inquire by text
-              </a>
-              <a className="pill-link" href={`mailto:${CONTACT_EMAIL}?subject=${subject}`}>
-                <Mail size={14} /> Email
-              </a>
+              <button type="button" className="pill-link solid" onClick={() => setInquiring(true)}>
+                <MessageCircle size={14} /> Inquire about this piece
+              </button>
               <button
                 type="button"
                 className="pill-link"
@@ -100,7 +92,10 @@ function PiecePage() {
                 {saved ? <Check size={14} /> : <Heart size={14} />} {saved ? "Saved" : "Save"}
               </button>
             </div>
-            <p className="fine">Mention “{product.short}” and your color and chain or leather choice.</p>
+            <p className="fine">
+              No payment online. Send an inquiry and the maker will text you to agree on price,
+              colors and shipping.
+            </p>
           </div>
         </div>
 
@@ -117,6 +112,7 @@ function PiecePage() {
           </Link>
         </nav>
       </article>
+      {inquiring && <InquirySheet key={product.id} product={product} onClose={() => setInquiring(false)} />}
     </SiteChrome>
   );
 }

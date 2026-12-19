@@ -202,7 +202,7 @@ export class OrbitEngine {
     this.H = rect.height;
     this.mobile = vw < 760;
     this.BW = this.mobile
-      ? Math.min(vw * 0.3, 140, this.H * 0.18)
+      ? Math.min(vw * 0.26, 130, this.H * 0.17)
       : Math.min(clamp(vw * 0.115, 120, 210), this.H * 0.21);
     this.BH = this.BW;
     const depth = this.BW * 0.12;
@@ -212,8 +212,9 @@ export class OrbitEngine {
     this.ring = buildRing(
       this.W / 2,
       this.H * 0.55,
-      this.W * (this.mobile ? 0.5 : 0.42),
-      this.H * (this.mobile ? 0.38 : 0.35),
+      // On phones the headline spans the full width, so the ring's sides run just off-screen.
+      this.W * (this.mobile ? 0.5 + (0.5 * this.BW) / this.W : 0.42),
+      this.H * (this.mobile ? 0.4 : 0.35),
     );
   }
 

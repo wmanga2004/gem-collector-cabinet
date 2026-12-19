@@ -16,6 +16,17 @@ dist-ssr
 .nitro
 *.local
 
+# Local experiments and source photos (not part of the shop)
+/hiveform-nectar.html
+/northline-migration.html
+/public/northline-migration.html
+/public/holly-selector.html
+/public/products/_raw/
+/pics/
+/to-crop/
+# The project installs with Bun (bun.lock)
+/package-lock.json
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

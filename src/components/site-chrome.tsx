@@ -78,7 +78,7 @@ export function SiteChrome({
         </nav>
 
         <div className="chrome-actions">
-          <Link to="/shop" className="chrome-icon" aria-label={`Favorites (${count})`}>
+          <Link to="/saved" className="chrome-icon" aria-label={`Saved pieces (${count})`}>
             <Heart size={16} strokeWidth={1.5} />
             {count > 0 && <em>{count}</em>}
           </Link>

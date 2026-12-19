@@ -8,7 +8,6 @@
   color: var(--foreground);
 }
 .chrome-body { flex: 1; }
-body.theatre-lock { overflow: hidden; }
 
 /* —— Header —— */
 .chrome-header {

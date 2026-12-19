@@ -4,6 +4,7 @@ import { categories, filterProducts, formatPrice, productAt, products } from "..
 import { useFavorites } from "../../lib/favorites";
 import { FocusPanel } from "./focus-panel";
 import { GemCase } from "./gem-case";
+import { InquirySheet } from "./inquiry-sheet";
 import { MiniGem } from "./mini-gem";
 import { OrbitEngine, type OrbitMode } from "./orbit-engine";
 import { OrbitSearch } from "./orbit-search";
@@ -42,6 +43,7 @@ export function OrbitHero({
   const [hover, setHover] = useState<number | null>(null);
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
   const [bump, setBump] = useState(0);
+  const [inquiring, setInquiring] = useState(false);
 
   const activeIndexes = useMemo(() => {
     const ids = new Set(filterProducts(type, query).map((product) => product.id));
@@ -153,7 +155,12 @@ export function OrbitHero({
     return () => window.clearTimeout(id);
   }, [toast]);
 
+  useEffect(() => {
+    setInquiring(false);
+  }, [focus]);
+
   const onFocusKey = useEffectEvent((event: KeyboardEvent) => {
+    if (inquiring) return;
     if (event.key === "Escape") setFocus(null);
     if (event.key === "ArrowRight") stepFocus(1);
     if (event.key === "ArrowLeft") stepFocus(-1);
@@ -263,10 +270,15 @@ export function OrbitHero({
           saved={has(focused.id)}
           onRead={() => setReading((value) => !value)}
           onAdd={() => flyToShelf(focus)}
+          onInquire={() => setInquiring(true)}
           onClose={() => setFocus(null)}
           onPrev={() => stepFocus(-1)}
           onNext={() => stepFocus(1)}
         />
+      )}
+
+      {focused && inquiring && (
+        <InquirySheet key={focused.id} product={focused} onClose={() => setInquiring(false)} />
       )}
 
       {toast && (

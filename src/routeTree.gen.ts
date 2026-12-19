@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as NotesRouteImport } from './routes/notes'
 import { Route as OrderRouteImport } from './routes/order'
+import { Route as SavedRouteImport } from './routes/saved'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as PieceIdRouteImport } from './routes/piece.$id'
@@ -37,6 +38,11 @@ const OrderRoute = OrderRouteImport.update({
   path: '/order',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/collection': typeof CollectionRoute
   '/notes': typeof NotesRoute
   '/order': typeof OrderRoute
+  '/saved': typeof SavedRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
   '/piece/$id': typeof PieceIdRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/collection': typeof CollectionRoute
   '/notes': typeof NotesRoute
   '/order': typeof OrderRoute
+  '/saved': typeof SavedRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
   '/piece/$id': typeof PieceIdRoute
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/collection': typeof CollectionRoute
   '/notes': typeof NotesRoute
   '/order': typeof OrderRoute
+  '/saved': typeof SavedRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
   '/piece/$id': typeof PieceIdRoute
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/collection'
     | '/notes'
     | '/order'
+    | '/saved'
     | '/shop'
     | '/story'
     | '/piece/$id'
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
     | '/collection'
     | '/notes'
     | '/order'
+    | '/saved'
     | '/shop'
     | '/story'
     | '/piece/$id'
@@ -106,6 +117,7 @@ export interface FileRouteTypes {
     | '/collection'
     | '/notes'
     | '/order'
+    | '/saved'
     | '/shop'
     | '/story'
     | '/piece/$id'
@@ -116,6 +128,7 @@ export interface RootRouteChildren {
   CollectionRoute: typeof CollectionRoute
   NotesRoute: typeof NotesRoute
   OrderRoute: typeof OrderRoute
+  SavedRoute: typeof SavedRoute
   ShopRoute: typeof ShopRoute
   StoryRoute: typeof StoryRoute
   PieceIdRoute: typeof PieceIdRoute
@@ -151,6 +164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
@@ -180,6 +200,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollectionRoute: CollectionRoute,
   NotesRoute: NotesRoute,
   OrderRoute: OrderRoute,
+  SavedRoute: SavedRoute,
   ShopRoute: ShopRoute,
   StoryRoute: StoryRoute,
   PieceIdRoute: PieceIdRoute,
