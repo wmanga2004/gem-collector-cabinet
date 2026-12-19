@@ -10,30 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as NotesRouteImport } from './routes/notes'
 import { Route as OrderRouteImport } from './routes/order'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as StoryRouteImport } from './routes/story'
-import { Route as AuthenticatedInquiriesRouteImport } from './routes/_authenticated/inquiries'
 import { Route as PieceIdRouteImport } from './routes/piece.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionRoute = CollectionRouteImport.update({
@@ -51,11 +38,6 @@ const OrderRoute = OrderRouteImport.update({
   path: '/order',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
@@ -71,11 +53,6 @@ const StoryRoute = StoryRouteImport.update({
   path: '/story',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedInquiriesRoute = AuthenticatedInquiriesRouteImport.update({
-  id: '/inquiries',
-  path: '/inquiries',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const PieceIdRoute = PieceIdRouteImport.update({
   id: '/piece/$id',
   path: '/piece/$id',
@@ -84,96 +61,73 @@ const PieceIdRoute = PieceIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
   '/collection': typeof CollectionRoute
   '/notes': typeof NotesRoute
   '/order': typeof OrderRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
-  '/inquiries': typeof AuthenticatedInquiriesRoute
   '/piece/$id': typeof PieceIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
   '/collection': typeof CollectionRoute
   '/notes': typeof NotesRoute
   '/order': typeof OrderRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
-  '/inquiries': typeof AuthenticatedInquiriesRoute
   '/piece/$id': typeof PieceIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/auth': typeof AuthRoute
   '/collection': typeof CollectionRoute
   '/notes': typeof NotesRoute
   '/order': typeof OrderRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
-  '/_authenticated/inquiries': typeof AuthenticatedInquiriesRoute
   '/piece/$id': typeof PieceIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/auth'
     | '/collection'
     | '/notes'
     | '/order'
-    | '/reset-password'
     | '/saved'
     | '/shop'
     | '/story'
-    | '/inquiries'
     | '/piece/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/auth'
     | '/collection'
     | '/notes'
     | '/order'
-    | '/reset-password'
     | '/saved'
     | '/shop'
     | '/story'
-    | '/inquiries'
     | '/piece/$id'
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
-    | '/auth'
     | '/collection'
     | '/notes'
     | '/order'
-    | '/reset-password'
     | '/saved'
     | '/shop'
     | '/story'
-    | '/_authenticated/inquiries'
     | '/piece/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  AuthRoute: typeof AuthRoute
   CollectionRoute: typeof CollectionRoute
   NotesRoute: typeof NotesRoute
   OrderRoute: typeof OrderRoute
-  ResetPasswordRoute: typeof ResetPasswordRoute
   SavedRoute: typeof SavedRoute
   ShopRoute: typeof ShopRoute
   StoryRoute: typeof StoryRoute
@@ -187,20 +141,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collection': {
@@ -224,13 +164,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrderRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/saved': {
       id: '/saved'
       path: '/saved'
@@ -252,13 +185,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/inquiries': {
-      id: '/_authenticated/inquiries'
-      path: '/inquiries'
-      fullPath: '/inquiries'
-      preLoaderRoute: typeof AuthenticatedInquiriesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/piece/$id': {
       id: '/piece/$id'
       path: '/piece/$id'
@@ -269,25 +195,11 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedInquiriesRoute: typeof AuthenticatedInquiriesRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedInquiriesRoute: AuthenticatedInquiriesRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  AuthRoute: AuthRoute,
   CollectionRoute: CollectionRoute,
   NotesRoute: NotesRoute,
   OrderRoute: OrderRoute,
-  ResetPasswordRoute: ResetPasswordRoute,
   SavedRoute: SavedRoute,
   ShopRoute: ShopRoute,
   StoryRoute: StoryRoute,

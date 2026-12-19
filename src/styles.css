@@ -13,7 +13,6 @@
 @import "./styles/orbit.css";
 @import "./styles/inquiry.css";
 @import "./styles/saved.css";
-@import "./styles/admin.css";
 
 @custom-variant dark (&:is(.dark *));
 

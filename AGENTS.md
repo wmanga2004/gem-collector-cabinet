@@ -51,7 +51,3 @@ Common findings:
 - Treat the initial catalog as illustrative rather than verified inventory; do not enable purchasing until real inventory and a payment service are provided.
 - Keep catalog filters and search in the route URL; keep the explicitly temporary sample bag in React state until real ordering is enabled.
 - Use CDN asset pointers for gemstone imagery and semantic earthy palette tokens in `src/styles.css` to keep media out of Git and styling consistent.
-
-## Inquiries and owner access
-- Inquiries are inserted by `src/lib/inquiry-store.server.ts` with the publishable key as an anonymous visitor, never the service role, so row-level security stays the only gate.
-- The owner's pages live under `src/routes/_authenticated/` and read through the browser client; admin access is decided by `has_role()` on `user_roles` in the database, never in app code.
