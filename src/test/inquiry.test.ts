@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getProduct } from "../lib/gem-catalog";
 import { formatInquirySms, inquiryFieldErrors, inquirySchema } from "../lib/inquiry";
 import { deliverInquiry, InquiryDeliveryError } from "../lib/inquiry-delivery.server";
+import { inquiryRow, saveInquiry } from "../lib/inquiry-store.server";
 
 const message = { subject: "Inquiry: Heart Pendant", body: "hello" };
 const twilio = { TWILIO_ACCOUNT_SID: "AC1", TWILIO_AUTH_TOKEN: "tok", TWILIO_FROM_NUMBER: "+15550001111" };
@@ -130,5 +131,61 @@ describe("inquiry delivery", () => {
     await expect(deliverInquiry(message, {}, { RESEND_API_KEY: "re_1", ...twilio })).rejects.toBeInstanceOf(
       InquiryDeliveryError,
     );
+  });
+});
+
+describe("stored inquiry", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it("takes the piece and price from the catalog and leaves the status to default to new", () => {
+    const row = inquiryRow(product(), inquirySchema.parse({ ...valid, message: "Black leather please" }));
+    expect(row).toEqual({
+      product_id: "watch-band",
+      piece_name: "Smartwatch Band",
+      price: 50,
+      name: "Ada Lovelace",
+      phone: "(412) 555-0199",
+      street: "12 Main St",
+      city: "Emlenton",
+      region: "PA",
+      postal_code: "16373",
+      country: "United States",
+      message: "Black leather please",
+    });
+    expect(row).not.toHaveProperty("status");
+  });
+
+  it("inserts as an anonymous visitor without reading the row back", async () => {
+    const fetchSpy = vi.fn().mockResolvedValue(new Response(null, { status: 201 }));
+    vi.stubGlobal("fetch", fetchSpy);
+    const row = inquiryRow(product(), inquirySchema.parse(valid));
+    const saved = await saveInquiry(row, {
+      SUPABASE_URL: "https://db.example.test",
+      SUPABASE_PUBLISHABLE_KEY: "sb_publishable_x",
+    });
+    expect(saved).toBe(true);
+    const [url, init] = fetchSpy.mock.calls[0] ?? [];
+    expect(String(url)).toBe("https://db.example.test/rest/v1/inquiries");
+    expect(init.method).toBe("POST");
+    expect(init.headers.get("apikey")).toBe("sb_publishable_x");
+    expect(init.headers.get("Authorization")).toBeNull();
+    expect(JSON.parse(init.body)).toEqual(row);
+  });
+
+  it("reports failure instead of throwing when the database rejects the row", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ message: "new row violates row-level security policy" }), { status: 403 }),
+      ),
+    );
+    const row = inquiryRow(product(), inquirySchema.parse(valid));
+    await expect(
+      saveInquiry(row, { SUPABASE_URL: "https://db.example.test", SUPABASE_PUBLISHABLE_KEY: "sb_publishable_x" }),
+    ).resolves.toBe(false);
   });
 });

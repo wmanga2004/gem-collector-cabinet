@@ -1,0 +1,39 @@
+/* Owner sign-in and the inquiries page */
+.owner-card { max-width: 420px; margin: 0 auto; display: grid; gap: 16px; }
+.owner-card h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 500; letter-spacing: -.02em; }
+.owner-card p { font-size: 14px; line-height: 1.6; color: var(--soft); }
+.owner-form { display: grid; gap: 14px; }
+.owner-field { display: grid; gap: 6px; }
+.owner-field label { font-size: 13px; }
+.owner-field input {
+  width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px;
+  background: transparent; color: var(--foreground); font: inherit; font-size: 15px;
+}
+.owner-field input:focus-visible { outline: 2px solid var(--amber-ink); outline-offset: 1px; }
+.owner-form .pill-link { justify-content: center; cursor: pointer; }
+.owner-form .pill-link:disabled { opacity: .6; cursor: progress; }
+.owner-error { font-size: 13px; color: #b4472f; }
+.dark .owner-error { color: #ec8b72; }
+.owner-note { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.owner-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.owner-text-button {
+  padding: 0; border: 0; background: none; color: var(--soft); font: inherit; font-size: 13px;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.owner-text-button:hover { color: var(--foreground); }
+
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; font-size: 13px; color: var(--soft); }
+.admin-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.admin-item { display: grid; gap: 10px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.admin-item-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; }
+.admin-item-head h2 { font-size: 18px; font-weight: 500; }
+.admin-item-head time { font-size: 12px; color: var(--soft); white-space: nowrap; }
+.admin-item dl { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 14px; }
+.admin-item dt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); padding-top: 3px; }
+.admin-item dd { margin: 0; overflow-wrap: anywhere; }
+.admin-item dd a { color: inherit; }
+.admin-status { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-status .pill-link { padding: 7px 14px; font-size: 12px; cursor: pointer; }
+.admin-status .pill-link:disabled { opacity: .6; cursor: progress; }
+.admin-empty { padding: 48px 0; border-top: 1px solid var(--line); color: var(--soft); text-align: center; }
+.admin-more { display: flex; justify-content: center; margin-top: 24px; }

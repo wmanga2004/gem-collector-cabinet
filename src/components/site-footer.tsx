@@ -40,6 +40,7 @@ export function SiteFooter() {
       <div className="footer-meta">
         <span>© Holly Gems</span>
         <span>Handmade · American holly · Veteran owned</span>
+        <Link to="/inquiries">Owner</Link>
       </div>
     </footer>
   );
